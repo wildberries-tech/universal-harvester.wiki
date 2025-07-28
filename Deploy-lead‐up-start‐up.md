@@ -7,9 +7,10 @@
 3. Сгенерируйте master_key (с помощью ноутбука base64_json_object_creator.ipynb).
 4. Определите используемую БД (с помощью ноутбука base64_json_object_creator.ipynb).
 5. Сгенерируйте ключ nicegui storage (с помощью ноутбука base64_json_object_creator.ipynb).
-6. Сформируйте строку запуска.
-7. Запустите front.py со всеми необходимыми параметрами.
-8. Интерактивно введите master_key.
+6. Возьмите или сгенерируйте SSL-сертификат.
+7. Сформируйте строку запуска.
+8. Запустите front.py со всеми необходимыми параметрами.
+9. Интерактивно введите master_key.
 
 ### Docker контейнер
 1. Клонируйте репозиторий.
@@ -17,14 +18,17 @@
 3. Сгенерируйте master_key (с помощью ноутбука base64_json_object_creator.ipynb).
 4. Определите используемую БД (с помощью ноутбука base64_json_object_creator.ipynb).
 5. Сгенерируйте ключ nicegui storage (с помощью ноутбука base64_json_object_creator.ipynb).
-6. Сформируйте строку запуска.
-7. Запустите контейнер -> front.py со всеми необходимыми параметрами.
-8. Интерактивно введите master_key.
+6. Возьмите или сгенерируйте SSL-сертификат.
+7. Сформируйте строку запуска.
+8. Запустите контейнер -> front.py со всеми необходимыми параметрами.
+9. Интерактивно введите master_key.
 
 ## Подготовка
-Для работы работы Universal Harvester необходимы параметры **nicegui_storage_key_object** и **db_conf_object**. Они представляют собой зашифрованные на **master_key** блоки данных, которые можно подготовить с помощью jupyter ноутбука **base64_json_object_creator.ipynb**. Это сделано для того, чтобы чувствительные данные не попадали в системы журналирования хоста.
+Для работы Universal Harvester необходимы параметры **nicegui_storage_key_object** и **db_conf_object**. Они представляют собой зашифрованные на **master_key** блоки данных, которые можно подготовить с помощью jupyter ноутбука **base64_json_object_creator.ipynb**. Это сделано для того, чтобы чувствительные данные не попадали в системы журналирования хоста.
 
 Следуйте шагам **base64_json_object_creator.ipynb** для получения **nicegui_storage_key_object** и **db_conf_object**.
+
+Для работы Universal Harvester также нужен SSL-сертификат. В случае использования docker-контейнера его возможно расположить в storage.
 
 ## Запуск и параметры запуска
 Для запуска необходимо подготовить строку запуска.
@@ -33,7 +37,7 @@
 * --host (--host='0.0.0.0') -- параметр [NiceGUI ui.run](https://nicegui.io/documentation/run) host, определяет, откуда Universal Harvester будет принимать подключения пользователей;
 * --port (--port=443) -- параметр [NiceGUI ui.run](https://nicegui.io/documentation/run) port, определяет, какой порт будет использоваться Universal Harvester;
 * --storage_path='/srv/storage' -- путь, который будет использовать приложение в качестве хранилища;
-* --ssl_keyfile='path' --ssl_certfile='path' -- параметры NiceGUI ui.run, используемый SSL сертификат для защиты соединения;
+* --ssl_keyfile='path' --ssl_certfile='path' -- параметры fastapi, используемый SSL сертификат для защиты соединения;
 * --itself_link='https://universalharvester.local:443/' -- параметр необходим для формирования ссылок на результат выполнения сценариев при включении уведомлений (mattermost или telegram);
 * --engine_module_path='engine.py' -- путь к модулю исполнения шагов;
 * --health_module_path='health.py' --scheduler_module_path='scheduler.py' (TBD);
